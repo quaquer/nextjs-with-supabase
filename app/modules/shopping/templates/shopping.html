@@ -1,0 +1,44 @@
+<section class="shopping-module" data-shopping-module>
+  <div class="shopping-layout">
+    <aside class="shopping-panel">
+      <h3>Agregar producto</h3>
+      <form class="shopping-form" data-shopping-form>
+        <div>
+          <label for="shopping-name">Producto</label>
+          <input id="shopping-name" data-shopping-name name="name" placeholder="Ej: bananas, pollo, detergente" autocomplete="off" />
+        </div>
+        <div>
+          <label for="shopping-category">Categoría</label>
+          <select id="shopping-category" data-shopping-category name="category"></select>
+        </div>
+        <button class="shopping-primary-action" type="submit">Agregar a compras</button>
+      </form>
+
+      <hr class="my-4 border-amber-900/10" />
+
+      <h3>Items rápidos</h3>
+      <div class="shopping-quick-list" data-shopping-quick-list></div>
+
+      <hr class="my-4 border-amber-900/10" />
+
+      <button class="shopping-manage-button" type="button" data-shopping-toggle-maintenance>
+        Mantenimiento de lista rápida
+      </button>
+      <div class="shopping-maintenance" data-shopping-maintenance>
+        <p class="shopping-muted">
+          La lista rápida vive en el módulo Compras. Para cambiarla sin tocar otros módulos,
+          editá <code>app/modules/shopping/config.ts</code>.
+        </p>
+        <div class="shopping-category-list" data-shopping-category-list></div>
+      </div>
+    </aside>
+
+    <section class="shopping-panel">
+      <h3>Lista pendiente</h3>
+      <p class="shopping-muted">
+        Al tocar “Listo”, el producto se elimina de esta lista automáticamente.
+      </p>
+      <div class="shopping-list" data-shopping-list></div>
+    </section>
+  </div>
+</section>

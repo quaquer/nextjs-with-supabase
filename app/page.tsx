@@ -1,58 +1,91 @@
-import { DeployButton } from "@/components/deploy-button";
-import { EnvVarWarning } from "@/components/env-var-warning";
-import { AuthButton } from "@/components/auth-button";
-import { Hero } from "@/components/hero";
-import { ThemeSwitcher } from "@/components/theme-switcher";
-import { ConnectSupabaseSteps } from "@/components/tutorial/connect-supabase-steps";
-import { SignUpUserSteps } from "@/components/tutorial/sign-up-user-steps";
-import { hasEnvVars } from "@/lib/utils";
-import Link from "next/link";
-import { Suspense } from "react";
+import Script from "next/script";
+
+const modules = [
+  {
+    id: "shopping",
+    label: "Compras",
+    description: "Lista rápida con categorías y productos frecuentes.",
+  },
+  {
+    id: "recipes",
+    label: "Recetas",
+    description: "Pendiente de definición del módulo.",
+  },
+  {
+    id: "timer",
+    label: "Timer",
+    description: "Pendiente de definición del módulo.",
+  },
+  {
+    id: "audio",
+    label: "Audio",
+    description: "Pendiente de definición del módulo.",
+  },
+  {
+    id: "stock",
+    label: "Stock",
+    description: "Pendiente de definición del módulo.",
+  },
+  {
+    id: "weather",
+    label: "Clima",
+    description: "Pendiente de definición del módulo.",
+  },
+];
 
 export default function Home() {
   return (
-    <main className="min-h-screen flex flex-col items-center">
-      <div className="flex-1 w-full flex flex-col gap-20 items-center">
-        <nav className="w-full flex justify-center border-b border-b-foreground/10 h-16">
-          <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
-            <div className="flex gap-5 items-center font-semibold">
-              <Link href={"/"}>Next.js Supabase Starter</Link>
-              <div className="flex items-center gap-2">
-                <DeployButton />
-              </div>
-            </div>
-            {!hasEnvVars ? (
-              <EnvVarWarning />
-            ) : (
-              <Suspense>
-                <AuthButton />
-              </Suspense>
-            )}
-          </div>
-        </nav>
-        <div className="flex-1 flex flex-col gap-20 max-w-5xl p-5">
-          <Hero />
-          <main className="flex-1 flex flex-col gap-6 px-4">
-            <h2 className="font-medium text-xl mb-4">Next steps</h2>
-            {hasEnvVars ? <SignUpUserSteps /> : <ConnectSupabaseSteps />}
-          </main>
-        </div>
-
-        <footer className="w-full flex items-center justify-center border-t mx-auto text-center text-xs gap-8 py-16">
+    <main className="kitchen-shell" data-kitchen-app>
+      <header className="kitchen-hero">
+        <div>
+          <p className="kitchen-eyebrow">Panel modular de cocina</p>
+          <h1>Dashboard para tablet</h1>
           <p>
-            Powered by{" "}
-            <a
-              href="https://supabase.com/?utm_source=create-next-app&utm_medium=template&utm_term=nextjs"
-              target="_blank"
-              className="font-bold hover:underline"
-              rel="noreferrer"
-            >
-              Supabase
-            </a>
+            El panel principal solo navega entre módulos y muestra resúmenes.
+            Cada módulo mantiene su UI, endpoints y lógica de forma independiente.
           </p>
-          <ThemeSwitcher />
-        </footer>
-      </div>
+        </div>
+        <div className="kitchen-status-card" aria-live="polite">
+          <span>Modo</span>
+          <strong>Desacoplado</strong>
+        </div>
+      </header>
+
+      <section className="kitchen-grid" aria-label="Módulos disponibles">
+        {modules.map((module) => (
+          <button
+            className="kitchen-module-card"
+            data-module-button
+            data-module={module.id}
+            key={module.id}
+            type="button"
+          >
+            <span>{module.label}</span>
+            <small>{module.description}</small>
+            <strong data-module-summary={module.id}>Cargando resumen…</strong>
+          </button>
+        ))}
+      </section>
+
+      <section className="kitchen-workspace" aria-live="polite">
+        <div className="kitchen-workspace-header">
+          <div>
+            <p className="kitchen-eyebrow">Módulo activo</p>
+            <h2 data-active-module-title>Elegí una opción</h2>
+          </div>
+          <p data-active-module-description>
+            Seleccioná un módulo para cargar su HTML parcial y su JS propio.
+          </p>
+        </div>
+        <div id="module-container" className="kitchen-module-container">
+          <div className="kitchen-empty-state">
+            <strong>Sin módulo cargado</strong>
+            <span>El dashboard no contiene lógica de negocio.</span>
+          </div>
+        </div>
+      </section>
+
+      <Script src="/static/js/app.js" strategy="afterInteractive" type="module" />
     </main>
   );
 }
